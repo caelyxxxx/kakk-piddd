@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For maaaa kakk piddd ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ROOT VARIABLES & RESET
+============================================================ */
+:root{
+  --pink-pastel:#ffd6e8;
+  --rose:#ff8fb3;
+  --rose-deep:#ff6f9c;
+  --peach:#ffe1cf;
+  --white:#fff8fa;
+  --text-dark:#7a3b52;
+  --glass-bg:rgba(255,255,255,0.35);
+  --glass-border:rgba(255,255,255,0.55);
+  --shadow-soft:0 20px 60px rgba(255,111,156,0.25);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:linear-gradient(135deg,#ffe4ef 0%,#ffe9e0 40%,#ffd9ec 70%,#ffeef5 100%);
+  background-size:300% 300%;
+  animation:bgShift 18s ease infinite;
+  cursor:none;
+  position:relative;
+}
+@keyframes bgShift{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* ============================================================
+   CUSTOM CURSOR (heart shaped)
+============================================================ */
+#customCursor{
+  position:fixed;
+  top:0;left:0;
+  width:22px;height:22px;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:transform .08s ease;
+  filter:drop-shadow(0 0 6px rgba(255,111,156,0.7));
+}
+#customCursor svg{width:100%;height:100%;}
+
+/* sparkle trail */
+.sparkle-trail{
+  position:fixed;
+  pointer-events:none;
+  z-index:9998;
+  width:6px;height:6px;
+  border-radius:50%;
+  background:radial-gradient(circle,#fff,#ff9ec2);
+  animation:sparkleFade 0.8s ease-out forwards;
+}
+@keyframes sparkleFade{
+  0%{opacity:1;transform:scale(1);}
+  100%{opacity:0;transform:scale(0.2) translateY(-15px);}
+}
+
+/* ============================================================
+   BACKGROUND ANIMATED LAYERS
+============================================================ */
+#bgCanvasWrap{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+  pointer-events:none;
+}
+.blur-blob{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(80px);
+  opacity:0.55;
+  animation:floatBlob 22s ease-in-out infinite;
+}
+.blob1{width:420px;height:420px;background:var(--rose);top:-100px;left:-100px;animation-delay:0s;}
+.blob2{width:380px;height:380px;background:var(--peach);bottom:-120px;right:-80px;animation-delay:4s;}
+.blob3{width:300px;height:300px;background:var(--pink-pastel);top:40%;left:60%;animation-delay:8s;}
+@keyframes floatBlob{
+  0%,100%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(40px,-30px) scale(1.08);}
+  66%{transform:translate(-30px,25px) scale(0.95);}
+}
+
+.floating-item{
+  position:absolute;
+  will-change:transform,opacity;
+  user-select:none;
+}
+
+/* ============================================================
+   LOADING SCREEN
+============================================================ */
+#loadingScreen{
+  position:fixed;
+  inset:0;
+  z-index:10000;
+  background:linear-gradient(135deg,#ffd6e8,#ffe1cf);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  transition:opacity .8s ease, visibility .8s ease;
+}
+#loadingScreen.hide{opacity:0;visibility:hidden;}
+.loading-heart{
+  font-size:60px;
+  animation:heartBeatLoad 1s ease-in-out infinite;
+  filter:drop-shadow(0 0 15px rgba(255,111,156,0.6));
+}
+@keyframes heartBeatLoad{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+}
+.loading-text{
+  margin-top:18px;
+  font-family:'Playfair Display',serif;
+  color:var(--text-dark);
+  letter-spacing:2px;
+  font-size:14px;
+  opacity:0.8;
+}
+
+/* ============================================================
+   PAGE CONTAINERS & TRANSITIONS
+============================================================ */
+.page{
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+  width:100%;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:40px 20px;
+  opacity:0;
+  transform:translateY(30px) scale(0.98);
+  transition:opacity .8s cubic-bezier(.22,.8,.35,1), transform .8s cubic-bezier(.22,.8,.35,1);
+}
+.page.active{
+  display:flex;
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.page.leaving{
+  opacity:0;
+  transform:translateY(-20px) scale(0.97);
+}
+
+/* ============================================================
+   GLASSMORPHISM CARD
+============================================================ */
+.glass-card{
+  background:var(--glass-bg);
+  border:1px solid var(--glass-border);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border-radius:28px;
+  box-shadow:var(--shadow-soft), inset 0 1px 1px rgba(255,255,255,0.6);
+  padding:50px 40px;
+  max-width:560px;
+  width:100%;
+  text-align:center;
+  position:relative;
+  animation:floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+.glass-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:30px;
+  background:linear-gradient(135deg, rgba(255,255,255,0.6), rgba(255,143,179,0.3));
+  z-index:-1;
+  filter:blur(18px);
+  opacity:0.6;
+}
+
+/* ============================================================
+   PAGE 1 CONTENT
+============================================================ */
+.title-main{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:clamp(28px,5vw,46px);
+  color:var(--rose-deep);
+  text-shadow:0 0 18px rgba(255,111,156,0.45), 0 0 40px rgba(255,143,179,0.25);
+  animation:fadeInUp 1.2s ease, glowPulse 3s ease-in-out infinite;
+  margin-bottom:14px;
+  line-height:1.3;
+}
+@keyframes fadeInUp{
+  from{opacity:0;transform:translateY(25px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes glowPulse{
+  0%,100%{text-shadow:0 0 18px rgba(255,111,156,0.45), 0 0 40px rgba(255,143,179,0.25);}
+  50%{text-shadow:0 0 28px rgba(255,111,156,0.7), 0 0 60px rgba(255,143,179,0.45);}
+}
+.subtitle{
+  font-family:'Poppins',sans-serif;
+  font-size:clamp(14px,2.2vw,17px);
+  color:var(--text-dark);
+  opacity:0.85;
+  margin-bottom:34px;
+  animation:fadeInUp 1.4s ease;
+}
+.heart-icon-pulse{
+  font-size:38px;
+  display:inline-block;
+  animation:heartPulse 1.4s ease-in-out infinite;
+  margin:10px 0 20px;
+  filter:drop-shadow(0 0 12px rgba(255,111,156,0.6));
+}
+@keyframes heartPulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.18);}
+}
+
+/* ============================================================
+   BUTTONS
+============================================================ */
+.btn-romantic{
+  position:relative;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  font-weight:600;
+  font-size:16px;
+  color:#fff;
+  background:linear-gradient(135deg,#ff8fb3,#ff6f9c);
+  border:none;
+  padding:16px 38px;
+  border-radius:50px;
+  cursor:none;
+  box-shadow:0 10px 30px rgba(255,111,156,0.45);
+  transition:transform .3s ease, box-shadow .3s ease;
+  letter-spacing:0.5px;
+}
+.btn-romantic:hover{
+  transform:translateY(-4px) scale(1.05);
+  box-shadow:0 16px 40px rgba(255,111,156,0.6);
+}
+.btn-romantic:active{transform:translateY(-1px) scale(0.98);}
+.btn-romantic.small{
+  padding:12px 28px;
+  font-size:14px;
+  margin-top:36px;
+}
+.ripple{
+  position:absolute;
+  border-radius:50%;
+  background:rgba(255,255,255,0.6);
+  transform:scale(0);
+  animation:rippleAnim .6s linear;
+  pointer-events:none;
+}
+@keyframes rippleAnim{
+  to{transform:scale(4);opacity:0;}
+}
+
+/* ============================================================
+   PAGE 2 CONTENT
+============================================================ */
+.title-secondary{
+  font-family:'Playfair Display',serif;
+  font-weight:700;
+  font-size:clamp(24px,4.5vw,40px);
+  color:var(--rose-deep);
+  text-align:center;
+  text-shadow:0 0 20px rgba(255,111,156,0.4);
+  margin-bottom:36px;
+  animation:fadeInUp 1s ease;
+}
+.photo-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:22px;
+  justify-content:center;
+  margin-bottom:36px;
+  perspective:1000px;
+}
+.photo-frame{
+  position:relative;
+  width:190px;
+  height:230px;
+  border-radius:25px;
+  overflow:hidden;
+  border:5px solid #fff;
+  box-shadow:0 15px 35px rgba(255,111,156,0.35);
+  animation:floatPhoto 5s ease-in-out infinite;
+  transition:transform .45s cubic-bezier(.22,.8,.35,1), box-shadow .45s ease;
+  opacity:0;
+  transform:translateY(30px);
+}
+.photo-frame:nth-child(1){animation-delay:.1s;}
+.photo-frame:nth-child(2){animation-delay:.5s;}
+.photo-frame:nth-child(3){animation-delay:.9s;}
+.photo-frame.show{opacity:1;transform:translateY(0);}
+@keyframes floatPhoto{
+  0%,100%{transform:translateY(0) rotate(0deg);}
+  50%{transform:translateY(-10px) rotate(0.6deg);}
+}
+.photo-frame img{
+  width:100%;height:100%;
+  object-fit:cover;
+  display:block;
+  transition:transform .5s ease;
+}
+.photo-frame:hover{
+  transform:scale(1.08) translateY(-8px) rotate(0deg) !important;
+  box-shadow:0 25px 55px rgba(255,111,156,0.55), 0 0 40px rgba(255,143,179,0.5);
+}
+.photo-frame:hover img{transform:scale(1.15);}
+.shine{
+  position:absolute;
+  top:0;left:-75%;
+  width:50%;height:100%;
+  background:linear-gradient(120deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform:skewX(-20deg);
+  transition:left .7s ease;
+  pointer-events:none;
+}
+.photo-frame:hover .shine{left:130%;}
+
+.desc-card{
+  max-width:520px;
+  animation:floatCard 7s ease-in-out infinite;
+}
+.desc-text{
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:clamp(15px,2.3vw,18px);
+  color:var(--text-dark);
+  line-height:1.7;
+}
+
+/* ============================================================
+   MUSIC BUTTON
+============================================================ */
+#musicToggle{
+  position:fixed;
+  bottom:24px;
+  right:24px;
+  width:56px;height:56px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#ff8fb3,#ff6f9c);
+  border:none;
+  color:#fff;
+  font-size:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:none;
+  z-index:500;
+  box-shadow:0 10px 30px rgba(255,111,156,0.5);
+  animation:btnPulse 2.4s ease-in-out infinite;
+  transition:transform .3s ease;
+}
+#musicToggle:hover{transform:scale(1.1);}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 10px 30px rgba(255,111,156,0.5);}
+  50%{box-shadow:0 10px 40px rgba(255,111,156,0.85), 0 0 0 8px rgba(255,143,179,0.15);}
+}
+#musicHint{
+  position:fixed;
+  bottom:90px;
+  right:24px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(10px);
+  padding:10px 16px;
+  border-radius:14px;
+  font-size:12px;
+  color:var(--text-dark);
+  box-shadow:0 8px 20px rgba(255,111,156,0.25);
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity .4s ease, transform .4s ease;
+  pointer-events:none;
+  z-index:500;
+  max-width:200px;
+}
+#musicHint.show{opacity:1;transform:translateY(0);}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer-note{
+  margin-top:40px;
+  font-size:12.5px;
+  color:var(--text-dark);
+  opacity:0.65;
+  letter-spacing:0.5px;
+  text-align:center;
+}
+
+/* ============================================================
+   CONFETTI HEARTS
+============================================================ */
+.confetti-heart{
+  position:fixed;
+  top:-30px;
+  font-size:18px;
+  pointer-events:none;
+  z-index:9997;
+  animation:confettiFall linear forwards;
+}
+@keyframes confettiFall{
+  0%{transform:translateY(0) rotate(0deg);opacity:1;}
+  100%{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width:600px){
+  .glass-card{padding:36px 24px;border-radius:22px;}
+  .photo-frame{width:42vw;height:190px;}
+  #musicToggle{width:48px;height:48px;font-size:16px;bottom:16px;right:16px;}
+}
+@media (hover:none){
+  body{cursor:auto;}
+  #customCursor{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     CUSTOM CURSOR
+============================================================ -->
+<div id="customCursor">
+  <svg viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#ff6f9c" d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,16,21.2,16,21.2s16-11.8,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+  </svg>
+</div>
+
+<!-- ============================================================
+     LOADING SCREEN
+============================================================ -->
+<div id="loadingScreen">
+  <div class="loading-heart">💗</div>
+  <div class="loading-text">memuat kejutan untukmu...</div>
+</div>
+
+<!-- ============================================================
+     ANIMATED BACKGROUND LAYER
+============================================================ -->
+<div id="bgCanvasWrap">
+  <div class="blur-blob blob1"></div>
+  <div class="blur-blob blob2"></div>
+  <div class="blur-blob blob3"></div>
+  <!-- floating items (hearts, sakura, stars, particles) are injected via JS -->
+</div>
+
+<!-- ============================================================
+     AUDIO PLACEHOLDER
+============================================================ -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="here-with-me.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ============================================================
+     PAGE 1
+============================================================ -->
+<section id="page1" class="page active">
+  <div class="glass-card">
+    <div class="heart-icon-pulse">💗</div>
+    <h1 class="title-main">For maaaa kakk piddd ❤️</h1>
+    <p class="subtitle">A little surprise made especially for you.</p>
+    <button class="btn-romantic" id="openHeartBtn">❤️ Open My Heart ❤️</button>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAGE 2
+============================================================ -->
+<section id="page2" class="page">
+  <h2 class="title-secondary">The Prettiest Girl in the World ✨</h2>
+
+  <div class="photo-row">
+    <div class="photo-frame">
+      <img src="photo1.jpg" alt="Photo 1" onerror="this.style.background='linear-gradient(135deg,#ffd6e8,#ffb6ce)'; this.style.display='block'; this.onerror=null; this.src='';">
+      <div class="shine"></div>
+    </div>
+    <div class="photo-frame">
+      <img src="photo2.jpg" alt="Photo 2" onerror="this.style.background='linear-gradient(135deg,#ffe1cf,#ffc2d9)'; this.style.display='block'; this.onerror=null; this.src='';">
+      <div class="shine"></div>
+    </div>
+    <div class="photo-frame">
+      <img src="photo3.jpg" alt="Photo 3" onerror="this.style.background='linear-gradient(135deg,#ffd6e8,#ffdce6)'; this.style.display='block'; this.onerror=null; this.src='';">
+      <div class="shine"></div>
+    </div>
+  </div>
+
+  <div class="glass-card desc-card">
+    <p class="desc-text">"This is maaaa kakk pid. She's so pretty and kind—but sometimes she acts like a kid, and that's so adorable and cute. ❤️"</p>
+    <button class="btn-romantic small" id="backBtn">❤️ Back ❤️</button>
+  </div>
+
+  <p class="footer-note">Made with ❤️ for maaaa kakk piddd</p>
+</section>
+
+<!-- ============================================================
+     MUSIC CONTROL
+============================================================ -->
+<button id="musicToggle" aria-label="Play/Pause music">▶</button>
+<div id="musicHint">Tekan tombol musik untuk memutar lagu 🎵</div>
+
+<script>
+/* ==================================================================
+   CUSTOM CURSOR MOVEMENT
+================================================================== */
+const cursor = document.getElementById('customCursor');
+let mouseX = 0, mouseY = 0;
+window.addEventListener('mousemove', (e) => {
+  mouseX = e.clientX; mouseY = e.clientY;
+  cursor.style.left = mouseX + 'px';
+  cursor.style.top = mouseY + 'px';
+  spawnSparkle(mouseX, mouseY);
+});
+
+/* sparkle trail (throttled) */
+let lastSparkle = 0;
+function spawnSparkle(x, y){
+  const now = Date.now();
+  if(now - lastSparkle < 60) return; // throttle for performance
+  lastSparkle = now;
+  const s = document.createElement('div');
+  s.className = 'sparkle-trail';
+  s.style.left = (x + (Math.random()*10-5)) + 'px';
+  s.style.top = (y + (Math.random()*10-5)) + 'px';
+  document.body.appendChild(s);
+  setTimeout(()=> s.remove(), 800);
+}
+
+/* ==================================================================
+   BACKGROUND FLOATING ELEMENTS (hearts, sakura, stars, particles)
+================================================================== */
+const bgWrap = document.getElementById('bgCanvasWrap');
+const HEART_SYMBOLS = ['❤️','💗','💕','💖'];
+const SAKURA_SYMBOLS = ['🌸'];
+const STAR_SYMBOLS = ['✨','⭐'];
+
+function createFloatingItem(symbol, sizeRange, durationRange, driftClass){
+  const el = document.createElement('div');
+  el.className = 'floating-item';
+  el.textContent = symbol;
+  const size = rand(sizeRange[0], sizeRange[1]);
+  const duration = rand(durationRange[0], durationRange[1]);
+  const startX = rand(0, 100);
+  const delay = rand(0, 8);
+  el.style.fontSize = size + 'px';
+  el.style.left = startX + 'vw';
+  el.style.top = '110vh';
+  el.style.opacity = rand(0.35, 0.9);
+  el.style.filter = 'drop-shadow(0 0 6px rgba(255,255,255,0.5))';
+  bgWrap.appendChild(el);
+
+  const anim = el.animate([
+    { transform: `translate(0,0) rotate(0deg)`, offset:0 },
+    { transform: `translate(${rand(-60,60)}px,-50vh) rotate(${rand(-30,30)}deg)`, offset:0.5 },
+    { transform: `translate(${rand(-100,100)}px,-115vh) rotate(${rand(-60,60)}deg)`, offset:1 }
+  ], {
+    duration: duration * 1000,
+    delay: delay * 1000,
+    iterations: Infinity,
+    easing: 'linear'
+  });
+  return el;
+}
+
+function rand(min,max){ return Math.random()*(max-min)+min; }
+
+// Populate background with a moderate amount of elements (perf-friendly)
+function initBackgroundAnimations(){
+  for(let i=0;i<10;i++) createFloatingItem(HEART_SYMBOLS[Math.floor(Math.random()*HEART_SYMBOLS.length)], [14,26], [10,18]);
+  for(let i=0;i<8;i++) createFloatingItem(SAKURA_SYMBOLS[0], [16,26], [12,20]);
+  for(let i=0;i<12;i++) createFloatingItem(STAR_SYMBOLS[Math.floor(Math.random()*STAR_SYMBOLS.length)], [8,16], [8,14]);
+}
+initBackgroundAnimations();
+
+/* twinkle effect for stars via opacity pulse (lightweight CSS-driven) */
+setInterval(()=>{
+  const items = document.querySelectorAll('.floating-item');
+  items.forEach(it=>{
+    if(Math.random() < 0.02){
+      it.style.transition = 'opacity .6s ease';
+      it.style.opacity = rand(0.2,1);
+    }
+  });
+}, 1200);
+
+/* ==================================================================
+   LOADING SCREEN
+================================================================== */
+window.addEventListener('load', ()=>{
+  setTimeout(()=>{
+    document.getElementById('loadingScreen').classList.add('hide');
+  }, 1200);
+});
+
+/* ==================================================================
+   RIPPLE EFFECT ON BUTTONS
+================================================================== */
+document.querySelectorAll('.btn-romantic').forEach(btn=>{
+  btn.addEventListener('click', function(e){
+    const rect = this.getBoundingClientRect();
+    const ripple = document.createElement('span');
+    ripple.className = 'ripple';
+    const size = Math.max(rect.width, rect.height);
+    ripple.style.width = ripple.style.height = size + 'px';
+    ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+    ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+    this.appendChild(ripple);
+    setTimeout(()=> ripple.remove(), 650);
+  });
+});
+
+/* ==================================================================
+   CONFETTI HEARTS
+================================================================== */
+function spawnConfetti(count){
+  const symbols = ['❤️','💕','💗','💖','🌸','✨'];
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const c = document.createElement('div');
+      c.className = 'confetti-heart';
+      c.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+      c.style.left = rand(0,100) + 'vw';
+      c.style.fontSize = rand(14,26) + 'px';
+      c.style.animationDuration = rand(3,5) + 's';
+      document.body.appendChild(c);
+      setTimeout(()=> c.remove(), 5200);
+    }, i * 60);
+  }
+}
+
+/* ==================================================================
+   PAGE NAVIGATION / TRANSITIONS
+================================================================== */
+const page1 = document.getElementById('page1');
+const page2 = document.getElementById('page2');
+
+function switchPage(fromPage, toPage, onMid){
+  fromPage.classList.add('leaving');
+  setTimeout(()=>{
+    fromPage.classList.remove('active','leaving');
+    toPage.classList.add('active');
+    if(onMid) onMid();
+  }, 500);
+}
+
+/* ==================================================================
+   MUSIC CONTROL
+================================================================== */
+const bgMusic = document.getElementById('bgMusic');
+const musicToggle = document.getElementById('musicToggle');
+const musicHint = document.getElementById('musicHint');
+bgMusic.volume = 0.4;
+let musicIsPlaying = false;
+let fadeInterval = null;
+
+function fadeAudio(target, duration, callback){
+  clearInterval(fadeInterval);
+  const steps = 20;
+  const stepTime = duration / steps;
+  const startVol = bgMusic.volume;
+  const diff = target - startVol;
+  let currentStep = 0;
+  fadeInterval = setInterval(()=>{
+    currentStep++;
+    let newVol = startVol + (diff * (currentStep/steps));
+    newVol = Math.min(Math.max(newVol,0),1);
+    bgMusic.volume = newVol;
+    if(currentStep >= steps){
+      clearInterval(fadeInterval);
+      if(callback) callback();
+    }
+  }, stepTime);
+}
+
+function playMusic(){
+  bgMusic.volume = 0;
+  const playPromise = bgMusic.play();
+  if(playPromise !== undefined){
+    playPromise.then(()=>{
+      musicIsPlaying = true;
+      musicToggle.textContent = '⏸';
+      fadeAudio(0.4, 1000);
+      musicHint.classList.remove('show');
+    }).catch(()=>{
+      // autoplay blocked
+      musicHint.classList.add('show');
+      musicToggle.textContent = '▶';
+      musicIsPlaying = false;
+      setTimeout(()=> musicHint.classList.remove('show'), 4000);
+    });
+  }
+}
+
+function pauseMusic(){
+  fadeAudio(0, 1000, ()=>{
+    bgMusic.pause();
+  });
+  musicIsPlaying = false;
+  musicToggle.textContent = '▶';
+}
+
+musicToggle.addEventListener('click', ()=>{
+  if(musicIsPlaying){
+    pauseMusic();
+  } else {
+    playMusic();
+  }
+});
+
+/* ==================================================================
+   OPEN HEART BUTTON -> GO TO PAGE 2
+================================================================== */
+document.getElementById('openHeartBtn').addEventListener('click', function(){
+  // shrink card slightly
+  const card = this.closest('.glass-card');
+  card.style.transition = 'transform .4s ease, opacity .4s ease';
+  card.style.transform = 'scale(0.92)';
+  card.style.opacity = '0.6';
+
+  spawnConfetti(24);
+
+  setTimeout(()=>{
+    switchPage(page1, page2, ()=>{
+      // reveal photos with staggered fade-up
+      document.querySelectorAll('.photo-frame').forEach((el, idx)=>{
+        setTimeout(()=> el.classList.add('show'), idx * 220);
+      });
+      spawnConfetti(18);
+    });
+    // start music if not already playing
+    if(!musicIsPlaying){
+      playMusic();
+    }
+  }, 300);
+});
+
+/* ==================================================================
+   BACK BUTTON -> GO TO PAGE 1
+================================================================== */
+document.getElementById('backBtn').addEventListener('click', function(){
+  switchPage(page2, page1, ()=>{
+    // reset card visual state
+    const card = page1.querySelector('.glass-card');
+    card.style.transform = 'scale(1)';
+    card.style.opacity = '1';
+    // reset photo reveal state for next visit
+    document.querySelectorAll('.photo-frame').forEach(el=> el.classList.remove('show'));
+  });
+  // music keeps playing, no restart — nothing to do here intentionally
+});
+
+/* ==================================================================
+   TOUCH DEVICE FALLBACK — hide custom cursor sparkle spam
+================================================================== */
+if('ontouchstart' in window){
+  cursor.style.display = 'none';
+}
+</script>
+</body>
+</html>
